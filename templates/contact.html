@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | KidneyCare Screening Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Unified Clinical Page Header -->
+    <section class="portal-hero fade-up">
+        <div class="portal-hero-grid">
+            <div>
+                <div class="portal-pill">
+                    <i class="fas fa-envelope"></i> Contact &amp; Feedback
+                </div>
+                <h1 class="portal-hero-title">
+                    Get in Touch With KidneyCare Support
+                </h1>
+                <p class="portal-hero-desc">
+                    Have questions about kidney health screening, portal guidance, or clinical feedback? Reach out directly using the form below.
+                </p>
+                <div class="portal-hero-actions">
+                    <a href="/predict" class="btn btn-teal">
+                        <i class="fas fa-stethoscope"></i> Open CKD Predictor
+                    </a>
+                    <a href="/about" class="btn btn-outline-white">
+                        <i class="fas fa-info-circle"></i> About Screening
+                    </a>
+                </div>
+            </div>
+
+            <div class="portal-hero-panel">
+                <div class="portal-panel-head">
+                    <span class="portal-panel-title" style="margin-bottom: 0;">
+                        <i class="fas fa-headset" style="color: var(--teal-400);"></i> Portal Support Details
+                    </span>
+                    <span style="font-size: 0.76rem; color: #94a3b8;">Always Available</span>
+                </div>
+                <div class="portal-panel-list">
+                    <div class="portal-panel-item">
+                        <i class="fas fa-envelope" style="color: var(--teal-400);"></i>
+                        <span>support@kidneycare.org</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-clock" style="color: #60a5fa;"></i>
+                        <span>24/7 Online Kidney Risk Screening Access</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-shield-alt" style="color: #34d399;"></i>
+                        <span>Submitted inquiries and records remain private to your account</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="contact-grid" style="margin-bottom: 1.5rem;">
+
+        <!-- Left: Contact Form -->
+        <div class="card card-pad-lg card-accent-blue">
+            <h2 class="card-title-lg" style="font-size: 1.2rem; margin-bottom: 1.25rem;">
+                <i class="fas fa-paper-plane" style="color: var(--blue-600);"></i> Send a Message
+            </h2>
+
+            <form id="contact-form">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="contact-name">Your Name *</label>
+                        <input type="text" id="contact-name" class="form-control" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact-email">Email Address *</label>
+                        <input type="email" id="contact-email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="contact-org">Organization / Clinic <span class="unit">(Optional)</span></label>
+                        <input type="text" id="contact-org" class="form-control" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact-subject">Subject *</label>
+                        <input type="text" id="contact-subject" class="form-control" placeholder="e.g. Screening Question" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="contact-message">Message *</label>
+                    <textarea id="contact-message" class="form-control" rows="4" placeholder="Type your message or inquiry here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+
+        <!-- Right: Support Info Cards -->
+        <div>
+            <div class="card card-pad-lg card-accent-teal" style="margin-bottom: 1.5rem;">
+                <h3 class="card-title-sm" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-user-md" style="color: var(--teal-600);"></i> Clinical Guidance Reminder
+                </h3>
+                <p class="text-body-sm" style="margin-bottom: 0.75rem;">
+                    This portal supports early kidney risk awareness and educational screening. For urgent symptoms such as severe swelling, shortness of breath, or persistent chest pain, contact emergency medical care immediately.
+                </p>
+                <div class="callout-box callout-info" style="font-size: 0.82rem;">
+                    Need quick answers about lab markers? Click <b>Kidney AI</b> in the bottom-right corner anytime.
+                </div>
+            </div>
+
+            <div class="card card-pad-lg">
+                <h3 class="card-title-sm" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-lock" style="color: var(--blue-600);"></i> Privacy &amp; Data Protection
+                </h3>
+                <p class="text-body-sm">
+                    Submitted messages and patient screening evaluations are stored securely and are only accessible to authenticated portal sessions.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}

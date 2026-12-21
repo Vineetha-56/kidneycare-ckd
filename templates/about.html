@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}About CKD & Screening | KidneyCare Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Unified Clinical Page Header -->
+    <section class="portal-hero fade-up">
+        <div class="portal-hero-grid">
+            <div>
+                <div class="portal-pill">
+                    <i class="fas fa-info-circle"></i> About Kidney Screening
+                </div>
+                <h1 class="portal-hero-title">
+                    Understanding Chronic Kidney Disease &amp; Early Screening
+                </h1>
+                <p class="portal-hero-desc">
+                    Learn how Chronic Kidney Disease develops silently over time, why early detection is essential, and how routine blood and urine tests help assess kidney health.
+                </p>
+                <div class="portal-hero-actions">
+                    <a href="/predict" class="btn btn-teal">
+                        <i class="fas fa-stethoscope"></i> Go to CKD Predictor
+                    </a>
+                    <a href="/#symptoms" class="btn btn-outline-white">
+                        <i class="fas fa-book-medical"></i> View Warning Signs
+                    </a>
+                </div>
+            </div>
+
+            <div class="portal-hero-panel">
+                <div class="portal-panel-head">
+                    <span class="portal-panel-title" style="margin-bottom: 0;">
+                        <i class="fas fa-shield-heart" style="color: var(--teal-400);"></i> Core Assessment Pillars
+                    </span>
+                    <span style="font-size: 0.76rem; color: #94a3b8;">Clinical Focus</span>
+                </div>
+                <div class="portal-panel-list">
+                    <div class="portal-panel-item">
+                        <i class="fas fa-droplet" style="color: #f87171;"></i>
+                        <span><b>Blood Markers:</b> Hemoglobin, Serum Creatinine, Blood Urea &amp; Glucose</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-flask" style="color: var(--teal-400);"></i>
+                        <span><b>Urine Indicators:</b> Specific Gravity &amp; Urine Albumin Protein</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-heart-pulse" style="color: #60a5fa;"></i>
+                        <span><b>Clinical Context:</b> Blood Pressure, Hypertension &amp; Diabetes Status</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. About Chronic Kidney Disease -->
+    <div class="portal-section">
+        <div class="card card-pad-lg card-accent-blue" style="margin-bottom: 1.75rem;">
+            <h2 class="card-title-lg">
+                <i class="fas fa-heartbeat" style="color: var(--danger);"></i> About Chronic Kidney Disease (CKD)
+            </h2>
+            <p class="text-body-md" style="margin-bottom: 1rem;">
+                Chronic Kidney Disease is a gradual loss of kidney function over months or years. Healthy kidneys continuously filter waste products, extra water, and toxins from the blood while balancing vital minerals and supporting red blood cell production.
+            </p>
+            <p class="text-body-md">
+                Because early kidney damage often produces no obvious symptoms, many people do not realize their kidneys are under strain until advanced stages. Routine screening helps identify subtle changes early so patients can seek medical care and protect long-term kidney health.
+            </p>
+        </div>
+
+        <!-- 2. How Kidney Risk Screening Works -->
+        <div class="card card-pad-lg card-accent-teal" style="margin-bottom: 1.75rem;">
+            <h2 class="card-title-lg">
+                <i class="fas fa-stethoscope" style="color: var(--blue-600);"></i> How Kidney Risk Screening Works
+            </h2>
+            <p class="text-body-md" style="margin-bottom: 1.25rem;">
+                Our screening tool evaluates a combination of routine clinical and laboratory test values together—rather than looking at a single test in isolation—to estimate whether a patient's profile matches patterns associated with Chronic Kidney Disease.
+            </p>
+
+            <div class="grid-cards-sm">
+                <div class="risk-tile">
+                    <h3 class="card-title-sm" style="font-size: 0.96rem;">
+                        <i class="fas fa-droplet" style="color: var(--danger); margin-right: 0.35rem;"></i> 1. Blood Filtration &amp; Count
+                    </h3>
+                    <p class="text-body-sm">
+                        <b>Hemoglobin</b>, <b>Serum Creatinine</b>, <b>Blood Urea</b>, and <b>Blood Glucose</b> show how well waste is cleared and whether anemia or metabolic stress is present.
+                    </p>
+                </div>
+
+                <div class="risk-tile">
+                    <h3 class="card-title-sm" style="font-size: 0.96rem;">
+                        <i class="fas fa-flask" style="color: var(--teal-600); margin-right: 0.35rem;"></i> 2. Urine Concentration &amp; Protein
+                    </h3>
+                    <p class="text-body-sm">
+                        <b>Urine Specific Gravity</b> checks kidney concentrating ability, while <b>Urine Albumin</b> detects protein leakage across kidney filters.
+                    </p>
+                </div>
+
+                <div class="risk-tile">
+                    <h3 class="card-title-sm" style="font-size: 0.96rem;">
+                        <i class="fas fa-heart" style="color: var(--blue-600); margin-right: 0.35rem;"></i> 3. Blood Pressure &amp; History
+                    </h3>
+                    <p class="text-body-sm">
+                        <b>Blood Pressure</b>, <b>Hypertension</b>, and <b>Diabetes</b> are major clinical factors that directly affect kidney blood vessels over time.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Clear Results & Medical Guidance -->
+        <div class="card card-pad-lg">
+            <h2 class="card-title-lg">
+                <i class="fas fa-user-md" style="color: var(--teal-600);"></i> Clear Explanations &amp; Clinical Support
+            </h2>
+            <p class="text-body-md" style="margin-bottom: 1rem;">
+                After submitting clinical values, the portal provides an immediate screening status (<b>CKD Detected</b> or <b>CKD Not Detected</b>), an estimated risk probability, and highlights which submitted patient measurements had the strongest influence on the outcome.
+            </p>
+            <div class="callout-box callout-warning">
+                <b>Important Reminder:</b> This application is an AI-based screening support tool and does not replace a clinical diagnosis. Always consult a qualified physician or nephrologist to interpret laboratory results and confirm any diagnosis.
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

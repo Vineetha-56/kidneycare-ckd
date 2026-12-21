@@ -1,0 +1,414 @@
+{% extends "base.html" %}
+
+{% block title %}Home | KidneyCare - Chronic Kidney Disease Screening{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Unified Clinical Page Header -->
+    <section class="portal-hero fade-up">
+        <div class="portal-hero-grid">
+            <div>
+                <div class="portal-pill">
+                    <i class="fas fa-heartbeat"></i> Kidney Health &amp; Early Screening
+                </div>
+
+                <h1 class="portal-hero-title">
+                    Protect Your Kidneys: <span class="hero-gradient-text">Understand, Screen &amp; Prevent</span> CKD
+                </h1>
+
+                <p class="portal-hero-desc">
+                    Kidney disease is often called a "silent condition" because early stages show very few signs. Learn the key warning signs, risk factors, and evaluate renal risk using our clinical screening tool.
+                </p>
+
+                <div class="portal-hero-actions">
+                    <a href="/predict" class="btn btn-teal">
+                        <i class="fas fa-stethoscope"></i> Check Kidney Risk Online
+                    </a>
+                    <a href="#symptoms" class="btn btn-outline-white">
+                        <i class="fas fa-book-medical"></i> View Warning Signs
+                    </a>
+                </div>
+
+                <div class="portal-hero-stats">
+                    <div>
+                        <div class="hero-stat-val" style="color: #60a5fa;">1 in 10</div>
+                        <div class="hero-stat-lbl">Adults affected worldwide</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-val" style="color: #34d399;">90%</div>
+                        <div class="hero-stat-lbl">Early cases go undetected</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-val" style="color: #38bdf8;">Instant</div>
+                        <div class="hero-stat-lbl">Online risk screening</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Clinical Summary Panel -->
+            <div class="portal-hero-panel">
+                <div class="portal-panel-head">
+                    <span class="portal-panel-title" style="margin-bottom: 0;">
+                        <i class="fas fa-shield-alt" style="color: var(--teal-400);"></i> What Do Your Kidneys Do?
+                    </span>
+                    <span style="font-size: 0.76rem; color: #94a3b8;">Early Detection Matters</span>
+                </div>
+
+                <div class="portal-panel-list" style="margin-bottom: 1.15rem;">
+                    <div class="portal-panel-item">
+                        <i class="fas fa-filter" style="color: var(--teal-400);"></i>
+                        <span>Filter blood daily to remove toxins and excess waste</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-balance-scale" style="color: #60a5fa;"></i>
+                        <span>Balance essential minerals (sodium, potassium, acid)</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-droplet" style="color: #f87171;"></i>
+                        <span>Produce hormones that stimulate red blood cell creation</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-heart" style="color: #fbbf24;"></i>
+                        <span>Help regulate healthy blood pressure and fluid levels</span>
+                    </div>
+                </div>
+
+                <a href="/predict" class="btn btn-teal" style="width: 100%;">
+                    <i class="fas fa-stethoscope"></i> Test Your Kidney Risk Online
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. What is Chronic Kidney Disease (CKD)? -->
+    <section class="portal-section portal-section-surface">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <span class="section-tag">Medical Overview</span>
+            <h2 class="section-title">What is Chronic Kidney Disease?</h2>
+            <p class="section-desc">
+                Understanding the condition, how it progresses, and why early screening is essential.
+            </p>
+        </div>
+
+        <div class="two-col-grid">
+            <div>
+                <p class="text-body-md" style="margin-bottom: 1.2rem;">
+                    <b>Chronic Kidney Disease (CKD)</b> means that your kidneys are damaged and gradually losing their ability to filter blood properly over a prolonged period (usually more than 3 months).
+                </p>
+                <p class="text-body-sm" style="font-size: 0.94rem; margin-bottom: 1.35rem;">
+                    When kidneys cannot filter effectively, wastes, excess fluids, and imbalanced minerals accumulate in the bloodstream. Over time, untreated kidney disease can contribute to high blood pressure, anemia, weak bones, and cardiovascular complications.
+                </p>
+                <div class="callout-box callout-info">
+                    <div style="font-weight: 700; color: var(--navy-900); font-size: 0.94rem; margin-bottom: 0.3rem;">
+                        <i class="fas fa-info-circle" style="color: var(--blue-600);"></i> Why Early Screening Matters:
+                    </div>
+                    Most people with early-stage CKD feel completely normal. Detecting kidney strain early allows lifestyle changes, diet adjustments, and timely medical care that can slow or prevent further damage.
+                </div>
+            </div>
+
+            <div class="card card-accent-teal">
+                <h3 class="card-title-lg" style="font-size: 1.15rem; margin-bottom: 1rem;">
+                    <i class="fas fa-layer-group" style="color: var(--teal-600);"></i> The 5 Stages of Kidney Disease
+                </h3>
+
+                <div class="stage-list">
+                    <div class="stage-item stage-1">
+                        <div class="stage-item-title">Stage 1: Normal or High Filtration (eGFR 90+)</div>
+                        <div class="stage-item-desc">Mild kidney damage with normal filtering; usually no symptoms</div>
+                    </div>
+                    <div class="stage-item stage-2">
+                        <div class="stage-item-title">Stage 2: Mild Loss (eGFR 60 - 89)</div>
+                        <div class="stage-item-desc">Slight reduction in function; typically asymptomatic</div>
+                    </div>
+                    <div class="stage-item stage-3">
+                        <div class="stage-item-title">Stage 3: Moderate Loss (eGFR 30 - 59)</div>
+                        <div class="stage-item-desc">Fatigue, swelling, and urination changes may start appearing</div>
+                    </div>
+                    <div class="stage-item stage-4">
+                        <div class="stage-item-title">Stage 4: Severe Loss (eGFR 15 - 29)</div>
+                        <div class="stage-item-desc">Severe kidney damage; requires specialist nephrology care</div>
+                    </div>
+                    <div class="stage-item stage-5">
+                        <div class="stage-item-title">Stage 5: Kidney Failure (eGFR &lt; 15)</div>
+                        <div class="stage-item-desc">Kidneys can no longer support daily filtering; dialysis or transplant needed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Symptoms and Warning Signs -->
+    <section id="symptoms" class="portal-section">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <span class="section-tag">Warning Signs</span>
+            <h2 class="section-title">Common Symptoms of Kidney Disease</h2>
+            <p class="section-desc">
+                If you or a loved one experience several of these signs, consider scheduling a simple kidney blood and urine check.
+            </p>
+        </div>
+
+        <div class="grid-cards-md">
+            <div class="card">
+                <div class="icon-badge icon-red"><i class="fas fa-bed"></i></div>
+                <h3 class="card-title-sm">Severe Fatigue &amp; Weakness</h3>
+                <p class="text-body-sm">
+                    Damaged kidneys produce less erythropoietin, causing red blood cell count to drop (anemia), leaving you persistently tired.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-badge icon-sky"><i class="fas fa-shoe-prints"></i></div>
+                <h3 class="card-title-sm">Swelling in Ankles &amp; Feet</h3>
+                <p class="text-body-sm">
+                    Reduced filtration leads to sodium and fluid retention, causing noticeable swelling (edema) in legs, ankles, or hands.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-badge icon-teal"><i class="fas fa-droplet"></i></div>
+                <h3 class="card-title-sm">Changes in Urination</h3>
+                <p class="text-body-sm">
+                    Needing to urinate more often (especially at night), foamy or bubbly urine, or unusually dark or pale urine.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-badge icon-amber"><i class="fas fa-hand-holding-droplet"></i></div>
+                <h3 class="card-title-sm">Persistent Dry &amp; Itchy Skin</h3>
+                <p class="text-body-sm">
+                    When kidneys struggle to balance minerals and clear waste, buildup in the bloodstream can cause severe dryness and itching.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-badge icon-purple"><i class="fas fa-eye"></i></div>
+                <h3 class="card-title-sm">Puffiness Around the Eyes</h3>
+                <p class="text-body-sm">
+                    Persistent morning puffiness around the eyes can indicate kidney filters are leaking protein (albumin) into the urine.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-badge icon-green"><i class="fas fa-utensils"></i></div>
+                <h3 class="card-title-sm">Poor Appetite &amp; Metallic Taste</h3>
+                <p class="text-body-sm">
+                    Buildup of waste products can alter taste, causing loss of appetite, nausea, or morning sickness.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Causes and Risk Factors -->
+    <section class="portal-section portal-section-surface">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <span class="section-tag">Causes &amp; Risks</span>
+            <h2 class="section-title">Primary Causes &amp; Risk Factors</h2>
+            <p class="section-desc">
+                Chronic kidney disease commonly develops alongside manageable underlying health conditions.
+            </p>
+        </div>
+
+        <div class="grid-cards-lg">
+            <div class="risk-tile">
+                <div class="risk-tile-head">
+                    <i class="fas fa-heartbeat" style="color: var(--danger);"></i>
+                    <h3>High Blood Pressure (Hypertension)</h3>
+                </div>
+                <p class="text-body-sm">
+                    Elevated blood pressure forces delicate blood vessels in the kidneys to narrow and stiffen, reducing filtering efficiency over time.
+                </p>
+            </div>
+
+            <div class="risk-tile">
+                <div class="risk-tile-head">
+                    <i class="fas fa-cubes-stacked" style="color: var(--warning);"></i>
+                    <h3>Diabetes Mellitus</h3>
+                </div>
+                <p class="text-body-sm">
+                    Persistently high blood glucose damages tiny kidney filters (diabetic nephropathy), making diabetes a leading cause of CKD worldwide.
+                </p>
+            </div>
+
+            <div class="risk-tile">
+                <div class="risk-tile-head">
+                    <i class="fas fa-pills" style="color: #8b5cf6;"></i>
+                    <h3>Overuse of Painkillers (NSAIDs)</h3>
+                </div>
+                <p class="text-body-sm">
+                    Frequent, long-term use of over-the-counter anti-inflammatory pain relievers can reduce kidney blood flow and harm renal tubules.
+                </p>
+            </div>
+
+            <div class="risk-tile">
+                <div class="risk-tile-head">
+                    <i class="fas fa-dna" style="color: var(--teal-600);"></i>
+                    <h3>Family History &amp; Genetics</h3>
+                </div>
+                <p class="text-body-sm">
+                    Inherited conditions or having close relatives with kidney disease significantly increases the importance of regular checkups.
+                </p>
+            </div>
+
+            <div class="risk-tile">
+                <div class="risk-tile-head">
+                    <i class="fas fa-user-clock" style="color: var(--blue-600);"></i>
+                    <h3>Age (60+ Years)</h3>
+                </div>
+                <p class="text-body-sm">
+                    Kidney filtration gradually declines with age. Adults over 60 benefit from annual kidney blood and urine screening.
+                </p>
+            </div>
+
+            <div class="risk-tile">
+                <div class="risk-tile-head">
+                    <i class="fas fa-weight-scale" style="color: #ec4899;"></i>
+                    <h3>Obesity &amp; Heart Conditions</h3>
+                </div>
+                <p class="text-body-sm">
+                    Excess body weight and cardiovascular disease increase workload on kidney filters, raising long-term risk of injury.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. How to Identify CKD & Diagnostic Tests -->
+    <section class="portal-section">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <span class="section-tag">Clinical Testing</span>
+            <h2 class="section-title">How is Kidney Disease Identified?</h2>
+            <p class="section-desc">
+                Simple, routine blood and urine tests help doctors evaluate how effectively your kidneys are filtering.
+            </p>
+        </div>
+
+        <div class="grid-cards-sm">
+            <div class="card card-accent-blue">
+                <h3 class="card-title-sm">Serum Creatinine &amp; eGFR</h3>
+                <p class="text-body-sm">
+                    Blood tests that measure waste buildup and estimate how many milliliters of blood your kidneys clean each minute.
+                </p>
+            </div>
+
+            <div class="card card-accent-teal">
+                <h3 class="card-title-sm">Urine Albumin Test</h3>
+                <p class="text-body-sm">
+                    Checks for protein leakage in urine. Healthy kidneys keep albumin in the blood; protein in urine is an early warning sign.
+                </p>
+            </div>
+
+            <div class="card card-accent-amber">
+                <h3 class="card-title-sm">Urine Specific Gravity</h3>
+                <p class="text-body-sm">
+                    Measures urine concentration. Low specific gravity (below 1.015) can show reduced tubular concentrating ability.
+                </p>
+            </div>
+
+            <div class="card card-accent-red">
+                <h3 class="card-title-sm">Hemoglobin &amp; Blood Urea</h3>
+                <p class="text-body-sm">
+                    Blood tests checking for anemia (low hemoglobin) and elevated blood urea nitrogen when waste filtration slows.
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="/predict" class="btn btn-primary btn-lg">
+                <i class="fas fa-stethoscope"></i> Enter Your Lab Values into the Predictor
+            </a>
+        </div>
+    </section>
+
+    <!-- 6. Precautions, Prevention & Healthy Habits -->
+    <section class="portal-section portal-section-surface">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <span class="section-tag">Prevention &amp; Habits</span>
+            <h2 class="section-title">How to Protect Your Kidneys</h2>
+            <p class="section-desc">
+                Everyday lifestyle habits that help preserve kidney function and overall health.
+            </p>
+        </div>
+
+        <div class="grid-cards-lg">
+            <div class="habit-card">
+                <div class="habit-icon icon-teal"><i class="fas fa-glass-water"></i></div>
+                <div>
+                    <h3 class="card-title-sm" style="font-size: 1rem; margin-bottom: 0.3rem;">Stay Well Hydrated</h3>
+                    <p class="text-body-sm">Drinking adequate water helps kidneys clear sodium, urea, and toxins while reducing kidney stone risk.</p>
+                </div>
+            </div>
+
+            <div class="habit-card">
+                <div class="habit-icon icon-blue"><i class="fas fa-heart"></i></div>
+                <div>
+                    <h3 class="card-title-sm" style="font-size: 1rem; margin-bottom: 0.3rem;">Monitor Blood Pressure</h3>
+                    <p class="text-body-sm">Aim to keep blood pressure within healthy targets (&lt; 130/80 mmHg) as advised by your doctor.</p>
+                </div>
+            </div>
+
+            <div class="habit-card">
+                <div class="habit-icon icon-amber"><i class="fas fa-apple-alt"></i></div>
+                <div>
+                    <h3 class="card-title-sm" style="font-size: 1rem; margin-bottom: 0.3rem;">Limit Salt &amp; Processed Foods</h3>
+                    <p class="text-body-sm">Reducing excess sodium eases blood pressure strain on delicate kidney blood vessels.</p>
+                </div>
+            </div>
+
+            <div class="habit-card">
+                <div class="habit-icon icon-red"><i class="fas fa-ban"></i></div>
+                <div>
+                    <h3 class="card-title-sm" style="font-size: 1rem; margin-bottom: 0.3rem;">Avoid Unnecessary Painkillers</h3>
+                    <p class="text-body-sm">Do not take daily NSAID pain medications unless specifically directed by a physician.</p>
+                </div>
+            </div>
+
+            <div class="habit-card">
+                <div class="habit-icon icon-green"><i class="fas fa-person-running"></i></div>
+                <div>
+                    <h3 class="card-title-sm" style="font-size: 1rem; margin-bottom: 0.3rem;">Stay Physically Active</h3>
+                    <p class="text-body-sm">Regular walking, cycling, or light exercise helps manage blood sugar, weight, and blood pressure.</p>
+                </div>
+            </div>
+
+            <div class="habit-card">
+                <div class="habit-icon icon-purple"><i class="fas fa-smoking-ban"></i></div>
+                <div>
+                    <h3 class="card-title-sm" style="font-size: 1rem; margin-bottom: 0.3rem;">Avoid Smoking &amp; Tobacco</h3>
+                    <p class="text-body-sm">Smoking slows blood flow to the kidneys and accelerates loss of healthy filtering capacity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. When to Consult a Doctor (Framed to Match Portal Header) -->
+    <section class="portal-cta-frame">
+        <div class="portal-hero-grid">
+            <div>
+                <span class="badge" style="background: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); margin-bottom: 0.85rem;">
+                    <i class="fas fa-user-md"></i> Clinical Guidance
+                </span>
+                <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.75rem; color: #ffffff;">
+                    When Should You Consult a Doctor?
+                </h2>
+                <p style="font-size: 0.96rem; color: #cbd5e1; margin-bottom: 1.35rem; line-height: 1.6;">
+                    Schedule an appointment with a qualified physician or nephrologist promptly if you notice persistent warning indicators or abnormal lab results.
+                </p>
+                <a href="/predict" class="btn btn-lg btn-teal">
+                    <i class="fas fa-stethoscope"></i> Start Kidney Health Screening Now
+                </a>
+            </div>
+
+            <div class="portal-hero-panel">
+                <ul class="doctor-checklist">
+                    <li><i class="fas fa-exclamation-circle"></i><span>High blood pressure or diabetes that is hard to keep in target range.</span></li>
+                    <li><i class="fas fa-exclamation-circle"></i><span>Persistent swelling in your ankles, feet, or puffiness around eyes.</span></li>
+                    <li><i class="fas fa-exclamation-circle"></i><span>Consistently foamy urine, blood in urine, or marked urination changes.</span></li>
+                    <li><i class="fas fa-exclamation-circle"></i><span>Unexplained persistent fatigue, nausea, or loss of appetite.</span></li>
+                    <li><i class="fas fa-exclamation-circle"></i><span>Family history of chronic kidney disease or kidney failure.</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

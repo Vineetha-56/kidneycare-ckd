@@ -1,0 +1,68 @@
+{
+  "dataset": {
+    "total_records": 400,
+    "train_records": 280,
+    "test_records": 120,
+    "class_balance": {
+      "ckd": 250,
+      "not_ckd": 150
+    },
+    "duplicate_rows_excluding_id": 0,
+    "train_test_duplicate_overlap": 0,
+    "features_used": [
+      "age",
+      "bp",
+      "bgr",
+      "bu",
+      "sc",
+      "sod",
+      "pot",
+      "hemo",
+      "sg",
+      "al",
+      "su",
+      "htn",
+      "dm",
+      "pe",
+      "ane"
+    ]
+  },
+  "cross_validation_5fold": {
+    "accuracy_mean": 0.9679,
+    "accuracy_std": 0.0307,
+    "roc_auc_mean": 0.9956,
+    "brier_score_mean": 0.0242
+  },
+  "test_set_evaluation": {
+    "accuracy": 0.9833,
+    "precision": 0.974,
+    "recall_sensitivity": 1.0,
+    "specificity": 0.9556,
+    "f1_score": 0.9868,
+    "roc_auc": 1.0,
+    "brier_score": 0.0106,
+    "log_loss": 0.0689,
+    "confusion_matrix": {
+      "tn": 43,
+      "fp": 2,
+      "fn": 0,
+      "tp": 75
+    },
+    "calibration_bins": {
+      "mean_predicted_prob": [
+        0.058,
+        0.1882,
+        0.927,
+        0.9751,
+        0.9766
+      ],
+      "fraction_positives": [
+        0.0,
+        0.125,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

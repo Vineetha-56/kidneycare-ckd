@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | KidneyCare Screening Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Unified Clinical Page Header -->
+    <section class="portal-hero fade-up">
+        <div class="portal-hero-grid">
+            <div>
+                <div class="portal-pill">
+                    <i class="fas fa-chart-pie"></i> Clinical Analytics &amp; History
+                </div>
+                <h1 class="portal-hero-title">
+                    Kidney Health Screening Dashboard
+                </h1>
+                <p class="portal-hero-desc">
+                    Overview of patient kidney screenings, risk categories, clinical indicator averages, and recorded evaluations.
+                </p>
+                <div class="portal-hero-actions">
+                    <a href="/predict" class="btn btn-teal">
+                        <i class="fas fa-plus-circle"></i> New Screening
+                    </a>
+                    <button type="button" class="btn btn-outline-white" onclick="refreshDashboard()">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="portal-hero-panel">
+                <div class="portal-panel-head">
+                    <span class="portal-panel-title" style="margin-bottom: 0;">
+                        <i class="fas fa-clipboard-list" style="color: var(--teal-400);"></i> Portal Highlights
+                    </span>
+                    <span style="font-size: 0.76rem; color: #94a3b8;">Live Database Sync</span>
+                </div>
+                <div class="portal-panel-list">
+                    <div class="portal-panel-item">
+                        <i class="fas fa-chart-bar" style="color: #60a5fa;"></i>
+                        <span>Real-time risk distribution &amp; hemoglobin averages</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-filter" style="color: var(--teal-400);"></i>
+                        <span>Search &amp; filter patient records by name, ID, or risk tier</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-file-pdf" style="color: #fbbf24;"></i>
+                        <span>Download detailed clinical screening PDF reports anytime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4 Real Metric Cards -->
+    <div class="metrics-grid fade-up">
+        <div class="metric-card blue">
+            <div class="metric-top">
+                <span class="metric-label">Total Screenings</span>
+                <div class="metric-icon-box"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="metric-value" id="metric-total">{{ stats.total_predictions }}</div>
+            <div class="metric-subtext">
+                <i class="fas fa-clipboard-check"></i> Recorded patient evaluations
+            </div>
+        </div>
+
+        <div class="metric-card red">
+            <div class="metric-top">
+                <span class="metric-label">CKD Detected</span>
+                <div class="metric-icon-box"><i class="fas fa-exclamation-triangle"></i></div>
+            </div>
+            <div class="metric-value" id="metric-ckd" style="color: var(--danger-dark);">{{ stats.ckd_positive }}</div>
+            <div class="metric-subtext">
+                <span class="highlight" style="color: var(--danger);"><i class="fas fa-user-md"></i> Follow-up</span> advised with physician
+            </div>
+        </div>
+
+        <div class="metric-card teal">
+            <div class="metric-top">
+                <span class="metric-label">CKD Not Detected</span>
+                <div class="metric-icon-box"><i class="fas fa-check-circle"></i></div>
+            </div>
+            <div class="metric-value" id="metric-normal" style="color: var(--success-dark);">{{ stats.ckd_negative }}</div>
+            <div class="metric-subtext">
+                <span class="highlight" style="color: var(--success);"><i class="fas fa-heart"></i> Normal</span> screening indicators
+            </div>
+        </div>
+
+        <div class="metric-card purple">
+            <div class="metric-top">
+                <span class="metric-label">Average Risk Score</span>
+                <div class="metric-icon-box"><i class="fas fa-chart-line"></i></div>
+            </div>
+            <div class="metric-value" id="metric-avg-risk" style="color: #7c3aed;">{{ stats.average_risk_probability }}%</div>
+            <div class="metric-subtext">
+                <i class="fas fa-calculator"></i> Mean risk across screened records
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <h3><i class="fas fa-chart-bar" style="color: var(--blue-600);"></i> Screening Summary &amp; Hemoglobin Average</h3>
+                <span class="badge badge-info">Recorded Patients</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="screeningSummaryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <h3><i class="fas fa-chart-pie" style="color: var(--teal-600);"></i> Patient Risk Distribution</h3>
+                <span class="badge badge-info">Risk Levels</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="riskDoughnutChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Clinical Reference Standards -->
+    <div class="benchmark-card">
+        <div class="chart-card-header">
+            <h3><i class="fas fa-notes-medical" style="color: var(--blue-700);"></i> Clinical Reference Ranges</h3>
+            <span class="badge badge-info">Screening Guide</span>
+        </div>
+        <div class="ref-grid">
+            <div class="ref-card">
+                <div class="ref-card-title">Hemoglobin (Blood Count)</div>
+                <div class="ref-card-range" style="color: var(--blue-600);">Normal: 12.0 - 17.5 g/dL</div>
+                <p class="ref-card-desc">Low levels can signal anemia linked to reduced kidney erythropoietin.</p>
+            </div>
+
+            <div class="ref-card ref-teal">
+                <div class="ref-card-title">Urine Specific Gravity</div>
+                <div class="ref-card-range" style="color: var(--teal-600);">Normal: 1.015 - 1.025</div>
+                <p class="ref-card-desc">Reflects how effectively kidneys concentrate urine and balance fluids.</p>
+            </div>
+
+            <div class="ref-card ref-amber">
+                <div class="ref-card-title">Serum Creatinine &amp; Urea</div>
+                <div class="ref-card-range" style="color: var(--warning-dark);">Creatinine: 0.6 - 1.2 mg/dL</div>
+                <p class="ref-card-desc">Elevated levels indicate reduced waste filtration efficiency.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Screening History Table -->
+    <div class="table-card">
+        <div class="table-toolbar">
+            <div class="table-toolbar-left">
+                <div class="table-search">
+                    <i class="fas fa-search table-search-icon"></i>
+                    <input type="text" id="table-search-input" class="form-control" placeholder="Search by Patient Name or ID...">
+                </div>
+            </div>
+
+            <div class="table-filter-wrap">
+                <label for="table-risk-filter" style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">
+                    <i class="fas fa-filter"></i> Filter:
+                </label>
+                <select id="table-risk-filter" class="form-control form-select" style="width: auto;">
+                    <option value="all">All Screenings</option>
+                    <option value="ckd">CKD Detected</option>
+                    <option value="normal">CKD Not Detected</option>
+                    <option value="high">High Risk</option>
+                    <option value="moderate">Moderate Risk</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Patient Details</th>
+                        <th>Hemoglobin</th>
+                        <th>Specific Gravity</th>
+                        <th>Hypertension</th>
+                        <th>Estimated CKD Risk</th>
+                        <th>Screening Result</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="prediction-table-body">
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem;">
+                            <i class="fas fa-spinner fa-spin"></i> Loading screening records...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Patient Screening Detail Modal -->
+<div id="prediction-detail-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--navy-900); display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-file-medical" style="color: var(--blue-600);"></i> Patient Screening Summary
+            </h3>
+            <button onclick="closeModal()" aria-label="Close modal" style="background: none; border: none; font-size: 1.25rem; color: var(--text-muted); cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="modal-detail-content">
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline btn-sm" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

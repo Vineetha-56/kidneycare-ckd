@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+
+{% block title %}CKD Predictor | KidneyCare Health Screening{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/predictor.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Unified Clinical Page Header -->
+    <section class="portal-hero fade-up">
+        <div class="portal-hero-grid">
+            <div>
+                <div class="portal-pill">
+                    <i class="fas fa-stethoscope"></i> Clinical Screening Assessment
+                </div>
+                <h1 class="portal-hero-title">
+                    Chronic Kidney Disease Predictor
+                </h1>
+                <p class="portal-hero-desc">
+                    Enter the patient's routine blood, urine, and vital measurements below to receive an individualized kidney risk evaluation and explanation.
+                </p>
+                <div class="portal-hero-actions">
+                    <a href="/dashboard" class="btn btn-outline-white">
+                        <i class="fas fa-chart-pie"></i> View Screening History
+                    </a>
+                    <a href="/about" class="btn btn-outline-white">
+                        <i class="fas fa-info-circle"></i> How Screening Works
+                    </a>
+                </div>
+            </div>
+
+            <div class="portal-hero-panel">
+                <div class="portal-panel-head">
+                    <span class="portal-panel-title" style="margin-bottom: 0;">
+                        <i class="fas fa-notes-medical" style="color: var(--teal-400);"></i> Screening Workflow
+                    </span>
+                    <span style="font-size: 0.76rem; color: #94a3b8;">Guided Input</span>
+                </div>
+                <div class="portal-panel-list">
+                    <div class="portal-panel-item">
+                        <i class="fas fa-vial" style="color: #60a5fa;"></i>
+                        <span>9 core clinical inputs (Blood, Urine &amp; Vital History)</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-scale-balanced" style="color: var(--teal-400);"></i>
+                        <span>Individual parameter influence breakdown &amp; risk gauge</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-file-pdf" style="color: #fbbf24;"></i>
+                        <span>Instant printable summary saved to your patient dashboard</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if not logged_in %}
+    <!-- Login Required Gate -->
+    <div class="card card-glass auth-gate-card fade-up">
+        <div class="auth-gate-icon">
+            <i class="fas fa-user-lock"></i>
+        </div>
+        <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--navy-950); margin-bottom: 0.75rem;">
+            Please Sign In to Access the Predictor
+        </h3>
+        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 2rem;">
+            Sign in with your email and password to enter patient test values, view screening results, and download summary reports.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="/login?next=/predict" class="btn btn-primary btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="/register" class="btn btn-outline btn-lg">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- Logged In: Screening Form & Results -->
+
+    <!-- Quick Sample Fill Bar -->
+    <div class="preset-bar">
+        <span class="preset-label"><i class="fas fa-flask"></i> Sample Profiles:</span>
+        <button type="button" class="btn-preset" data-preset="healthy">
+            <i class="fas fa-check-circle" style="color: #10b981;"></i> Healthy Profile
+        </button>
+        <button type="button" class="btn-preset" data-preset="borderline">
+            <i class="fas fa-clock" style="color: #f59e0b;"></i> Borderline Profile
+        </button>
+        <button type="button" class="btn-preset" data-preset="ckd">
+            <i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> High Risk Profile
+        </button>
+        <button type="button" class="btn-preset" data-preset="reset" style="margin-left: auto;">
+            <i class="fas fa-undo"></i> Clear Form
+        </button>
+    </div>
+
+    <div class="predictor-layout">
+
+        <!-- Left: Clinical Input Form -->
+        <div class="card" style="padding: 2rem;">
+            <form id="ckd-prediction-form" novalidate>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                    Fields marked with <b style="color: var(--navy-900);">*</b> are required. All inputs match the clinical model's exact expected units and ranges.
+                </p>
+
+                <!-- 1. Patient Information -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="badge-num">1</span> Patient Information
+                    </div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="form-label" for="patient_name">Patient Name *</label>
+                            <input type="text" id="patient_name" class="form-control" placeholder="e.g. Ramesh Kumar" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="patient_age">Age * <span class="unit">(Years)</span></label>
+                            <input type="number" id="patient_age" class="form-control" min="1" max="120" placeholder="e.g. 45" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="patient_gender">Gender</label>
+                            <select id="patient_gender" class="form-control form-select">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="patient_id">Patient ID <span class="unit">(Optional)</span></label>
+                        <input type="text" id="patient_id" class="form-control" placeholder="e.g. PAT-1042">
+                    </div>
+                </div>
+
+                <!-- 2. Blood & Kidney Filtration Markers -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="badge-num">2</span> Blood &amp; Kidney Lab Values
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="hemo">Hemoglobin * <span class="unit">(g/dL)</span></label>
+                            <input type="number" step="0.1" id="hemo" class="form-control" min="2.5" max="22.0" placeholder="e.g. 14.2" required>
+                            <div class="form-hint">Normal: 12.0 - 17.5 g/dL</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="sc">Serum Creatinine * <span class="unit">(mg/dL)</span></label>
+                            <input type="number" step="0.1" id="sc" class="form-control" min="0.2" max="80.0" placeholder="e.g. 0.9" required>
+                            <div class="form-hint">Normal: 0.6 - 1.2 mg/dL</div>
+                        </div>
+                    </div>
+                    <div class="form-grid-2" style="margin-bottom: 0;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="bu">Blood Urea * <span class="unit">(mg/dL)</span></label>
+                            <input type="number" step="0.1" id="bu" class="form-control" min="1" max="450" placeholder="e.g. 28" required>
+                            <div class="form-hint">Normal: 10 - 50 mg/dL</div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="bgr">Blood Glucose (Random) * <span class="unit">(mg/dL)</span></label>
+                            <input type="number" step="1" id="bgr" class="form-control" min="20" max="600" placeholder="e.g. 105" required>
+                            <div class="form-hint">Normal: 70 - 140 mg/dL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Urine Tests & Vitals -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="badge-num">3</span> Urine Analysis &amp; Blood Pressure
+                    </div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="form-label" for="sg">Urine Specific Gravity *</label>
+                            <select id="sg" class="form-control form-select" required>
+                                <option value="" selected disabled>Select...</option>
+                                <option value="1.025">1.025 (Normal / Concentrated)</option>
+                                <option value="1.020">1.020 (Normal)</option>
+                                <option value="1.015">1.015 (Mildly Dilute)</option>
+                                <option value="1.010">1.010 (Dilute)</option>
+                                <option value="1.005">1.005 (Very Dilute)</option>
+                            </select>
+                            <div class="form-hint">Normal: 1.015 - 1.025</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="al">Urine Albumin (Protein) *</label>
+                            <select id="al" class="form-control form-select" required>
+                                <option value="" selected disabled>Select...</option>
+                                <option value="0">0 (Nil / Normal)</option>
+                                <option value="1">1 (+ Mild)</option>
+                                <option value="2">2 (++ Moderate)</option>
+                                <option value="3">3 (+++ High)</option>
+                                <option value="4">4 (++++)</option>
+                                <option value="5">5 (+++++)</option>
+                            </select>
+                            <div class="form-hint">Normal: 0 (No protein)</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="bp">Blood Pressure (Diastolic) * <span class="unit">(mmHg)</span></label>
+                            <input type="number" id="bp" class="form-control" min="40" max="220" placeholder="e.g. 80" required>
+                            <div class="form-hint">Normal: 60 - 80 mmHg</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2" style="margin-bottom: 0;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="htn">Hypertension (High Blood Pressure) *</label>
+                            <select id="htn" class="form-control form-select" required>
+                                <option value="" selected disabled>Select...</option>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="dm">Diabetes Mellitus *</label>
+                            <select id="dm" class="form-control form-select" required>
+                                <option value="" selected disabled>Select...</option>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Optional Electrolytes & Symptoms -->
+                <div class="form-section" style="border-bottom: none; margin-bottom: 1rem;">
+                    <div class="accordion-toggle">
+                        <span><i class="fas fa-plus-circle" style="color: var(--teal-600); margin-right: 0.5rem;"></i> Additional Electrolytes &amp; Symptoms (Optional)</span>
+                        <i class="fas fa-chevron-down" style="color: var(--text-muted);"></i>
+                    </div>
+
+                    <div class="accordion-content">
+                        <div class="form-grid-3">
+                            <div class="form-group">
+                                <label class="form-label" for="sod">Sodium <span class="unit">(mEq/L)</span></label>
+                                <input type="number" step="0.1" id="sod" class="form-control" min="4" max="175" placeholder="e.g. 138">
+                                <div class="form-hint">Normal: 135 - 145 mEq/L</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="pot">Potassium <span class="unit">(mEq/L)</span></label>
+                                <input type="number" step="0.1" id="pot" class="form-control" min="2.0" max="50.0" placeholder="e.g. 4.3">
+                                <div class="form-hint">Normal: 3.5 - 5.0 mEq/L</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="su">Urine Sugar</label>
+                                <select id="su" class="form-control form-select">
+                                    <option value="">Not Tested</option>
+                                    <option value="0">0 (Nil / Normal)</option>
+                                    <option value="1">1 (+)</option>
+                                    <option value="2">2 (++)</option>
+                                    <option value="3">3 (+++)</option>
+                                    <option value="4">4 (++++)</option>
+                                    <option value="5">5 (+++++)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" for="pe">Pedal Edema (Swelling in Feet/Ankles)</label>
+                                <select id="pe" class="form-control form-select">
+                                    <option value="">Not Specified</option>
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" for="ane">Anemia History</label>
+                                <select id="ane" class="form-control form-select">
+                                    <option value="">Not Specified</option>
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinical Notes -->
+                <div class="form-group">
+                    <label class="form-label" for="clinical_notes">Notes <span class="unit">(Optional)</span></label>
+                    <textarea id="clinical_notes" class="form-control" rows="2" placeholder="Any symptoms or clinician observations..."></textarea>
+                </div>
+
+                <button type="submit" id="btn-submit-predict" class="btn btn-primary btn-lg" style="width: 100%;">
+                    <i class="fas fa-stethoscope"></i> Run Kidney Screening
+                </button>
+            </form>
+        </div>
+
+        <!-- Right: Screening Result Panel (Sticky) -->
+        <div class="result-sticky-panel">
+            
+            <!-- Placeholder State -->
+            <div id="result-empty-state" class="card result-empty-state">
+                <i class="fas fa-stethoscope result-empty-icon"></i>
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.5rem;">
+                    Ready for Screening
+                </h3>
+                <p style="font-size: 0.85rem; line-height: 1.5;">
+                    Enter the patient's laboratory measurements on the left (or select a sample profile above) and click <b>Run Kidney Screening</b>.
+                </p>
+            </div>
+
+            <!-- Result Card -->
+            <div id="prediction-result-card" class="prediction-result-card">
+                <div id="result-card-header" class="result-card-header ckd">
+                    <div class="result-header-top">
+                        <span id="result-risk-badge" class="badge" style="background: rgba(255,255,255,0.25); color: #ffffff;">
+                            SCREENING RESULT
+                        </span>
+                    </div>
+
+                    <div id="result-status-title" class="result-status-title">
+                        CKD Detected
+                    </div>
+
+                    <div class="gauge-row">
+                        <div class="circular-gauge">
+                            <span id="gauge-pct" class="gauge-pct">--%</span>
+                            <span id="gauge-lbl" class="gauge-lbl">CKD RISK</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 0.88rem; font-weight: 700; margin-bottom: 0.2rem;">Estimated CKD Risk Probability</div>
+                            <p id="result-risk-tier-text" style="font-size: 0.8rem; opacity: 0.92; line-height: 1.4;">
+                                Based on submitted laboratory and clinical values.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-body">
+                    <div id="result-clinical-desc" style="font-size: 0.88rem; color: var(--text-main); margin-bottom: 1.25rem; line-height: 1.5;">
+                    </div>
+
+                    <!-- Important Patient Parameters Influencing the Result -->
+                    <div class="shap-section">
+                        <div class="shap-title">
+                            <span><i class="fas fa-balance-scale" style="color: var(--blue-600);"></i> Key Parameters Influencing Result</span>
+                        </div>
+                        <div class="shap-chart-container">
+                            <canvas id="shapWaterfallChart"></canvas>
+                        </div>
+                        <ul id="shap-insights-list" class="shap-insight-list">
+                        </ul>
+                    </div>
+
+                    <!-- Medical Screening Disclaimer & Doctor Recommendation -->
+                    <div class="disclaimer-box">
+                        <div style="font-weight: 700; margin-bottom: 0.25rem;">
+                            <i class="fas fa-exclamation-circle"></i> Important Medical Notice
+                        </div>
+                        <span id="result-disclaimer-text">
+                            This is an AI-based screening support tool and is not a medical diagnosis. Please consult a qualified healthcare professional or nephrologist for clinical evaluation.
+                        </span>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="result-actions">
+                        <a id="btn-download-pdf" href="#" class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-file-pdf"></i> Download PDF Summary
+                        </a>
+                        <a href="/dashboard" class="btn btn-outline" style="padding: 0.65rem 1rem;">
+                            <i class="fas fa-chart-line"></i> Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/predictor.js') }}"></script>
+{% endblock %}

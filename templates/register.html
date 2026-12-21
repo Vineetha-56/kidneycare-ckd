@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up | KidneyCare Screening Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="auth-portal-wrap">
+        <div class="auth-portal-card fade-up">
+
+            <!-- Left Clinical Brand Panel (Matches Portal Hero Language) -->
+            <div class="auth-brand-panel">
+                <div>
+                    <div class="portal-pill">
+                        <i class="fas fa-user-plus"></i> New Portal Account
+                    </div>
+                    <h1 class="portal-hero-title" style="font-size: 1.85rem;">
+                        Create Your KidneyCare Account
+                    </h1>
+                    <p class="portal-hero-desc" style="font-size: 0.92rem;">
+                        Register with your email address to run kidney screening assessments, track clinical results over time, and export physician-ready reports.
+                    </p>
+                </div>
+
+                <div class="portal-panel-list">
+                    <div class="portal-panel-item">
+                        <i class="fas fa-lock" style="color: var(--teal-400);"></i>
+                        <span>Encrypted password protection &amp; authenticated portal access</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-notes-medical" style="color: #60a5fa;"></i>
+                        <span>Instant CKD risk assessment with clear clinical explanations</span>
+                    </div>
+                    <div class="portal-panel-item">
+                        <i class="fas fa-comment-medical" style="color: #34d399;"></i>
+                        <span>24/7 Kidney AI Assistant for lab &amp; lifestyle guidance</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="auth-form-panel">
+                <div class="auth-header">
+                    <h2>Sign Up</h2>
+                    <p>Create your account using an email and password</p>
+                </div>
+
+                <form id="register-form">
+                    <div class="form-group">
+                        <label class="form-label" for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" class="form-control" placeholder="name@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="reg-password">Password</label>
+                        <div class="input-password-wrap">
+                            <input type="password" id="reg-password" class="form-control" placeholder="Create a password (min 4 characters)" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle-btn" aria-label="Show or hide password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="reg-confirm-password">Confirm Password</label>
+                        <div class="input-password-wrap">
+                            <input type="password" id="reg-confirm-password" class="form-control" placeholder="Confirm your password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle-btn" aria-label="Show or hide confirm password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-teal btn-lg" style="width: 100%; margin-top: 0.75rem;">
+                        <i class="fas fa-check"></i> Sign Up
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="/login" style="font-weight: 700;">Login</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

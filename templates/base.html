@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KidneyCare | Chronic Kidney Disease Screening{% endblock %}</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js 4.4 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Core Application CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Unified Clinical Ambient Background UI (All Pages) -->
+    <div class="site-backdrop" aria-hidden="true">
+        <div class="site-bg-orb site-bg-orb-navy"></div>
+        <div class="site-bg-orb site-bg-orb-blue"></div>
+        <div class="site-bg-orb site-bg-orb-teal"></div>
+        <svg class="site-bg-waves" viewBox="0 0 1440 900" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="kcWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0a192f" stop-opacity="0.14" />
+                    <stop offset="50%" stop-color="#2563eb" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#0d9488" stop-opacity="0.16" />
+                </linearGradient>
+                <linearGradient id="kcWaveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.08" />
+                </linearGradient>
+            </defs>
+            <path d="M0,180 C320,260 610,75 980,175 C1190,232 1340,185 1440,145 L1440,0 L0,0 Z" fill="url(#kcWaveGrad1)" />
+            <path d="M0,745 C360,650 680,840 1040,720 C1235,655 1355,695 1440,730 L1440,900 L0,900 Z" fill="url(#kcWaveGrad2)" />
+            <path d="M0,475 Q175,475 230,438 L262,512 L294,392 L326,530 L352,456 L384,475 Q760,475 1118,475 L1145,445 L1172,502 L1198,415 L1224,515 L1246,475 L1440,475"
+                  fill="none" stroke="#0d9488" stroke-opacity="0.16" stroke-width="2.2" />
+        </svg>
+    </div>
+
+    <!-- Healthcare Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="brand-logo">
+                <div class="brand-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>KidneyCare</h1>
+                    <span>Early Screening Portal</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="/predict" class="nav-link {% if request.path == '/predict' %}active{% endif %}"><i class="fas fa-stethoscope"></i> CKD Predictor</a></li>
+                <li><a href="/about" class="nav-link {% if request.path == '/about' %}active{% endif %}"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="/contact" class="nav-link {% if request.path == '/contact' %}active{% endif %}"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div id="nav-auth-container" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <a href="/login" class="nav-link" style="padding: 0.4rem 0.8rem;">Login</a>
+                    <a href="/register" class="btn btn-sm btn-outline-white">Sign Up</a>
+                </div>
+            </div>
+
+            <button class="nav-mobile-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main style="flex: 1;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Healthcare Platform Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-heartbeat" style="color: var(--teal-400);"></i> KidneyCare Health Portal</h3>
+                <p>
+                    An accessible healthcare screening platform designed to support early awareness, 
+                    kidney risk evaluation, and preventive health guidance for Chronic Kidney Disease.
+                </p>
+                <div style="font-size: 0.8rem; color: #94a3b8;">
+                    Informational screening support only. Always consult a qualified physician for medical diagnosis.
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="/"><i class="fas fa-angle-right"></i> Home</a></li>
+                    <li><a href="/dashboard"><i class="fas fa-angle-right"></i> Patient Dashboard</a></li>
+                    <li><a href="/predict"><i class="fas fa-angle-right"></i> CKD Predictor</a></li>
+                    <li><a href="/about"><i class="fas fa-angle-right"></i> About CKD</a></li>
+                    <li><a href="/contact"><i class="fas fa-angle-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Health Resources</h4>
+                <ul>
+                    <li><a href="/#symptoms"><i class="fas fa-angle-right"></i> Warning Signs</a></li>
+                    <li><a href="/predict"><i class="fas fa-angle-right"></i> Lab Value Screening</a></li>
+                    <li><a href="/about"><i class="fas fa-angle-right"></i> How Screening Works</a></li>
+                    <li><a href="/dashboard"><i class="fas fa-angle-right"></i> Screening History</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Patient Portal</h4>
+                <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 1rem;">
+                    Sign in to evaluate lab results, track screening history, and download printable summary reports.
+                </p>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <a href="/login" class="btn btn-sm btn-outline-white"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="/register" class="btn btn-sm btn-teal"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                &copy; 2026 KidneyCare Health Screening Portal. All rights reserved.
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <span><i class="fas fa-shield-alt" style="color: var(--teal-400);"></i> Screening Support Tool</span>
+                <span><i class="fas fa-user-md" style="color: var(--blue-500);"></i> Clinical Guidance</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- AI Kidney Health Assistant Widget -->
+    <div class="chatbot-widget" aria-live="polite">
+        <button
+            type="button"
+            id="chatbot-launcher"
+            class="chatbot-launcher"
+            aria-label="Open KidneyCare AI Assistant"
+            aria-expanded="false"
+            aria-controls="chatbot-window"
+            title="Ask KidneyCare AI Assistant">
+            <span class="chatbot-launcher-icon"><i class="fas fa-comment-medical"></i></span>
+            <span class="chatbot-launcher-label">Kidney AI</span>
+        </button>
+
+        <section
+            id="chatbot-window"
+            class="chatbot-window"
+            role="dialog"
+            aria-label="KidneyCare AI Assistant"
+            aria-hidden="true">
+            <header class="chatbot-header">
+                <div class="chatbot-header-info">
+                    <div class="chatbot-header-avatar" aria-hidden="true">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div>
+                        <h3>KidneyCare AI Assistant</h3>
+                        <span><span class="chatbot-status-dot"></span> CKD Guidance &amp; Support</span>
+                    </div>
+                </div>
+                <div class="chatbot-header-actions">
+                    <button type="button" id="chatbot-reset-btn" class="chatbot-icon-btn" title="New conversation" aria-label="Start new conversation">
+                        <i class="fas fa-rotate-right"></i>
+                    </button>
+                    <button type="button" id="chatbot-close-btn" class="chatbot-icon-btn" title="Close chat" aria-label="Close chat">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div id="chatbot-messages" class="chatbot-messages"></div>
+
+            <div id="chatbot-suggestions" class="chat-suggestions" aria-label="Suggested questions"></div>
+
+            <form id="chatbot-form" class="chatbot-input-bar" autocomplete="off">
+                <input
+                    type="text"
+                    id="chatbot-input"
+                    class="chatbot-input"
+                    maxlength="1000"
+                    placeholder="Ask about CKD, symptoms, creatinine, diet..."
+                    aria-label="Ask a kidney disease question">
+                <button type="submit" id="chatbot-send-btn" class="chatbot-send-btn" aria-label="Send question">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+
+            <div class="chatbot-notice">
+                Educational guidance only &mdash; not a medical diagnosis.
+            </div>
+        </section>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
